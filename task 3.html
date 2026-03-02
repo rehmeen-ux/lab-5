@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Array Analyzer</title>
+<style>
+body{
+    margin:0;
+    font-family:sans-serif;
+    background:linear-gradient(to right,#2193b0,#6dd5ed);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+.box{
+    background:#fff;
+    padding:25px;
+    border-radius:15px;
+    width:350px;
+    text-align:center;
+    box-shadow:0 5px 15px #0005;
+}
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:8px;
+    background:#ff4b2b;
+    color:white;
+    cursor:pointer;
+}
+#out{margin-top:20px;text-align:left;}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h3>Array Analyzer</h3>
+<button onclick="analyze()">Show Info</button>
+<div id="out"></div>
+</div>
+
+<script>
+function analyze(){
+let arr=[7,18,4,25,10,2];
+let sum=arr.reduce((a,b)=>a+b,0);
+let max=Math.max(...arr);
+document.getElementById("out").innerHTML=
+`Array: ${arr.join(", ")}<br>
+Total: ${sum}<br>
+Highest: ${max}<br>
+Reversed: ${[...arr].reverse().join(", ")}`;
+}
+</script>
+
+</body>
+</html>

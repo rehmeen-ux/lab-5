@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Report</title>
+<style>
+body{
+    margin:0;
+    font-family:sans-serif;
+    background:linear-gradient(to right,#4e73df,#1cc88a);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+.box{
+    background:#fff;
+    padding:25px;
+    border-radius:15px;
+    width:420px;
+    text-align:center;
+    box-shadow:0 5px 15px #0005;
+}
+button{
+    padding:8px 18px;
+    border:none;
+    border-radius:6px;
+    background:#e74a3b;
+    color:white;
+    cursor:pointer;
+}
+#out{margin-top:15px;text-align:left;font-size:14px;}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h3>Student Marks Report</h3>
+<button onclick="show()">Show Results</button>
+<div id="out"></div>
+</div>
+
+<script>
+function show(){
+let s=[
+{name:"Ali",marks:85},
+{name:"Sara",marks:92},
+{name:"Ahmed",marks:78},
+{name:"Hina",marks:85},
+{name:"Bilal",marks:92}
+];
+
+let total=s.reduce((a,b)=>a+b.marks,0);
+let topper=s.reduce((a,b)=>a.marks>b.marks?a:b);
+let avg=(total/s.length).toFixed(2);
+
+// Group similar marks
+let group={};
+s.forEach(st=>group[st.marks]=(group[st.marks]||[]).concat(st.name));
+
+let similar="";
+for(let m in group)
+if(group[m].length>1)
+similar+=`Marks ${m}: ${group[m].join(", ")}<br>`;
+
+document.getElementById("out").innerHTML=
+`<b>Students:</b><br>`+
+s.map(st=>`${st.name} - ${st.marks}`).join("<br>")+
+`<br><br><b>Average:</b> ${avg}
+<br><b>Topper:</b> ${topper.name} (${topper.marks})
+<br><br><b>Similar Marks:</b><br>${similar||"None"}`;
+}
+</script>
+
+</body>
+</html>

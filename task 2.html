@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Number Checker</title>
+<style>
+body{
+    font-family:sans-serif;
+    background:#243B55;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+}
+.box{
+    background:#fff2;
+    padding:25px;
+    border-radius:10px;
+    text-align:center;
+}
+input,button{
+    padding:8px;
+    margin:8px;
+    border-radius:6px;
+    border:none;
+}
+button{
+    background:#ff4b2b;
+    color:white;
+    cursor:pointer;
+}
+#msg{margin-top:10px;font-weight:bold;}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h3>Number Checker</h3>
+<input type="number" id="num" placeholder="Enter number">
+<br>
+<button onclick="check()">Check</button>
+<div id="msg"></div>
+</div>
+
+<script>
+function check(){
+let n=document.getElementById("num").value;
+let m=document.getElementById("msg");
+if(n===""){m.innerHTML="Enter a number!";return;}
+n=parseInt(n);
+let eo=n%2==0?"Even":"Odd";
+m.innerHTML=n==0?"Zero":
+eo+(n>0?" & Positive":" & Negative");
+}
+</script>
+
+</body>
+</html>
